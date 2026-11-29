@@ -1,12 +1,20 @@
 package org.example;
 
 // --- CLASSE 2: ARTISTA ---
-public class    Artista {
+public class Artista {
+    private int id;
     private String nome;
     private String nivel;
     private int totalArte;
 
     public Artista(String nome, String nivel, int totalArte) {
+        this.nome = nome;
+        this.nivel = nivel;
+        this.totalArte = totalArte;
+    }
+
+    public Artista(int id, String nome, String nivel, int totalArte) {
+        this.id = id;
         this.nome = nome;
         this.nivel = nivel;
         this.totalArte = totalArte;
@@ -29,5 +37,14 @@ public class    Artista {
 
     public String pedirFeedback() {
         return(nome + " enviou seus esboços de cabelo para revisão do instrutor.");
+    }
+
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 }
