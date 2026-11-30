@@ -11,6 +11,8 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.io.IOException;
+
 public class ProdutoController {
 
     @FXML
@@ -186,5 +188,32 @@ public class ProdutoController {
         cbCategoria.getSelectionModel().clearSelection();
         cbCategoria.setValue(null);
         tableProdutos.getSelectionModel().clearSelection();
+    }
+
+    @FXML
+    void Deletar(ActionEvent event) throws IOException {
+        Produto selecionado = tableProdutos.getSelectionModel().getSelectedItem();
+
+        if (selecionado == null) {
+            System.out.println("Selecione um produto na tabela para excluir.");
+            return;
+        }
+
+        if (produtoDAO.excluir(selecionado.getId())) {
+            handleLimpar(event);
+            atualizarTabela();
+        } else {
+            System.out.println("Não foi possível excluir o produto.");
+        }
+    }
+
+    @FXML
+    void Voltar(ActionEvent event) throws IOException {
+        javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/org/example/Menu.fxml"));
+        javafx.scene.Parent root = loader.load();
+
+        javafx.stage.Stage stage = (javafx.stage.Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+        stage.setScene(new javafx.scene.Scene(root));
+        stage.show();
     }
 }

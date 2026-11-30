@@ -94,7 +94,6 @@ public class FuncionarioController {
 
         try {
             double valor = Double.parseDouble(lbl_result.getText().isEmpty() ? "0" : "0");
-            // Se tiver um campo específico para valor da venda no FXML, leia ele aqui (ex: txt_valor)
             lbl_result.setText(selecionado.registrarVenda(valor));
         } catch (NumberFormatException e) {
             lbl_result.setText("Valor inválido para registrar venda.");
@@ -138,7 +137,7 @@ public class FuncionarioController {
     }
 
     @FXML
-    void Voltar(ActionEvent event) {
-        // Lógica para voltar ao menu principal
+    void Voltar(ActionEvent event) throws IOException {
+        App.setRoot("Menu");
     }
 }

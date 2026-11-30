@@ -66,9 +66,10 @@
 
                 <HBox alignment="CENTER" spacing="12.0">
                     <children>
-                        <Button mnemonicParsing="false" onAction="#alugar" prefWidth="140.0" styleClass="btn-primary" text="Alugar" />
-                        <Button mnemonicParsing="false" onAction="#devolu" prefWidth="140.0" styleClass="btn-secondary" text="Devolução" />
-                        <Button mnemonicParsing="false" onAction="#inspecionar" prefWidth="140.0" styleClass="btn-neutral" text="Inspecionar" />
+                  <Button mnemonicParsing="false" onAction="#cadastrarEquipamento" text="Cadastrar" />
+                        <Button mnemonicParsing="false" onAction="#alugar" prefHeight="31.0" prefWidth="91.0" styleClass="btn-primary" text="Alugar" />
+                        <Button mnemonicParsing="false" onAction="#devolu" prefHeight="31.0" prefWidth="105.0" styleClass="btn-secondary" text="Devolução" />
+                        <Button mnemonicParsing="false" onAction="#inspecionar" prefHeight="31.0" prefWidth="108.0" styleClass="btn-neutral" text="Inspecionar" />
                     </children>
                 </HBox>
 
@@ -98,7 +99,7 @@
    <bottom>
       <HBox alignment="CENTER_RIGHT" style="-fx-padding: 0 20 15 20;" BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" onAction="#Voltar" prefWidth="100.0" styleClass="btn-neutral" text="Deletar Linha" />
+            <Button mnemonicParsing="false" onAction="#Deletar" prefWidth="100.0" styleClass="btn-neutral" text="Deletar Linha" />
             <Region prefHeight="31.0" prefWidth="356.0" />
             <Button mnemonicParsing="false" onAction="#Voltar" prefWidth="100.0" styleClass="btn-neutral" text="Voltar" />
          </children>
