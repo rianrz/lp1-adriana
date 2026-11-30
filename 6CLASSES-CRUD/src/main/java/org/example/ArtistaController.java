@@ -10,6 +10,8 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.io.IOException;
+
 public class ArtistaController {
 
     @FXML
@@ -107,7 +109,24 @@ public class ArtistaController {
     }
 
     @FXML
-    void Voltar(ActionEvent event) {
-        // Lógica para voltar ao menu principal
+    void Deletar(ActionEvent event) throws IOException {
+        Artista selecionado = tblArtistas.getSelectionModel().getSelectedItem();
+
+        if (selecionado == null) {
+            lbl_result.setText("Selecione um artista na tabela para excluir.");
+            return;
+        }
+
+        if (artistaDAO.excluir(selecionado.getId())) {
+            lbl_result.setText("Artista '" + selecionado.getNome() + "' removido com sucesso!");
+            atualizarTabela();
+        } else {
+            lbl_result.setText("Não foi possível excluir o artista.");
+        }
+    }
+
+    @FXML
+    void Voltar(ActionEvent event) throws IOException {
+        App.setRoot("Menu");
     }
 }

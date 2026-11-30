@@ -97,7 +97,7 @@
     <bottom>
         <HBox alignment="CENTER_RIGHT" prefHeight="46.0" prefWidth="214.0" style="-fx-padding: 0 20 15 20;">
             <children>
-            <Button mnemonicParsing="false" onAction="#Voltar" prefWidth="100.0" styleClass="btn-neutral" text="Deletar Linha" />
+            <Button mnemonicParsing="false" onAction="#Deletar" prefWidth="100.0" styleClass="btn-neutral" text="Deletar Linha" />
             <Region prefHeight="31.0" prefWidth="356.0" />
                 <Button mnemonicParsing="false" onAction="#Voltar" prefWidth="100.0" styleClass="btn-neutral" text="Voltar" />
             </children>

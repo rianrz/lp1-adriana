@@ -10,6 +10,8 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.io.IOException;
+
 public class ClienteController {
 
     @FXML
@@ -161,7 +163,24 @@ public class ClienteController {
     }
 
     @FXML
-    void Voltar(ActionEvent event) {
-        // Lógica para voltar ao menu principal
+    void Deletar(ActionEvent event) throws IOException {
+        Cliente selecionado = tblClientes.getSelectionModel().getSelectedItem();
+
+        if (selecionado == null) {
+            txt_result.setText("Selecione um cliente na tabela para excluir.");
+            return;
+        }
+
+        if (clienteDAO.excluir(selecionado.getId())) {
+            txt_result.setText("Cliente '" + selecionado.getNome() + "' removido com sucesso!");
+            atualizarTabela();
+        } else {
+            txt_result.setText("Não foi possível excluir o cliente.");
+        }
+    }
+
+    @FXML
+    void Voltar(ActionEvent event) throws IOException {
+        App.setRoot("Menu");
     }
 }

@@ -12,7 +12,7 @@ public class ConexaoDAO {
         Connection conn = null;
 
         try {
-            String url = "jdbc:mysql://localhost:3306/megabrain_db?user=root&password=1234" ; // Url completa de conexão
+            String url = "jdbc:mysql://localhost:3307/db_dorinhos?user=root&password=1234" ; // Url completa de conexão
             conn = DriverManager.getConnection(url);
         }
         catch (SQLException erro){
