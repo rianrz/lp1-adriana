@@ -175,7 +175,7 @@ public class CuradorController {
     }
 
     @FXML
-    void Voltar(ActionEvent event) {
-        // Lógica para voltar ao menu principal
+    void Voltar(ActionEvent event) throws IOException {
+        App.setRoot("Menu");
     }
 }
